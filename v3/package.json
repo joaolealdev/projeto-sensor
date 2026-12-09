@@ -1,0 +1,32 @@
+{
+  "name": "agricultural-monitoring-v3",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Monitoramento agricola distribuido (v3): campo, Edge e Fog com sockets e gRPC, Kafka como intermediario e Cloud com ingestao, API e painel",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev:calc": "tsx src/services/calc/calc.ts",
+    "dev:actuator": "tsx src/services/actuator/actuator.ts",
+    "dev:anomaly": "tsx src/services/anomaly/anomaly.ts",
+    "dev:field-node": "tsx src/field-node/node-server.ts",
+    "dev:gateway": "tsx src/gateway/gateway.ts",
+    "dev:fog": "tsx src/fog/fog.ts",
+    "dev:ingest": "tsx src/cloud/ingest.ts",
+    "dev:api": "tsx src/cloud/api.ts",
+    "dev:menu": "tsx src/launcher/menu.ts",
+    "dev:report": "tsx src/launcher/report.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.5.4"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "@kafkats/client": "0.13.0"
+  }
+}

@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package smartfarm;
+
+// fog (cliente) -> servico de analise de anomalias (servidor)
+service AnomalyDetector {
+  rpc Analyze(AnalyzeRequest) returns (AnalyzeReply);
+}
+
+// uma media de um talhao; `at` e o fim do periodo
+message Measurement {
+  string gateway = 1;
+  string node = 2;
+  string at = 3;
+  double temperature = 4;
+  double humidity = 5;
+  double solar_radiation = 6;
+}
+
+message AnalyzeRequest {
+  repeated Measurement measurements = 1;
+}
+
+// so volta o que mudou: regra que disparou (raised) ou voltou ao normal (cleared)
+message Alert {
+  string gateway = 1;
+  string node = 2;
+  string rule = 3;
+  string status = 4;
+  double value = 5;
+  double limit = 6;
+  string action = 7;
+  bool delivered = 8;
+  string at = 9;
+}
+
+message AnalyzeReply {
+  repeated Alert alerts = 1;
+}
