@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163829">
+  <title>Monitoramento · Smart Farm</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-content">
+      <a class="brand" href="/" aria-label="Início do Smart Farm"><span class="brand-mark" aria-hidden="true"></span>Smart Farm</a>
+      <div class="sync" id="sync" role="status"><span class="status-dot"></span><span id="sync-text">Consultando API</span></div>
+    </div>
+  </header>
+  <main class="page">
+    <section class="overview" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Monitoramento dos talhões</h1>
+        <p id="update">Aguardando atualização da Cloud.</p>
+      </div>
+      <form id="filters" aria-label="Filtrar medições">
+        <label for="gateway">Gateway
+          <select id="gateway" name="gateway"><option value="">Todos</option></select>
+        </label>
+        <label for="node">Talhão
+          <select id="node" name="node"><option value="">Todos</option></select>
+        </label>
+        <label for="window">Período
+          <select id="window" name="window">
+            <option value="15m">Últimos 15 min</option>
+            <option value="1h">Última hora</option>
+            <option value="24h">Últimas 24 h</option>
+          </select>
+        </label>
+      </form>
+    </section>
+
+    <div class="error" id="error" role="alert" hidden>
+      <span>Falha na consulta à API. Tentaremos novamente automaticamente.</span>
+      <button type="button" id="retry">Tentar agora</button>
+    </div>
+
+    <section class="metrics" aria-label="Indicadores do período">
+      <article class="card metric temperature">
+        <h2>Temperatura média</h2>
+        <p><strong id="temperature">—</strong> <span>°C</span></p>
+      </article>
+      <article class="card metric humidity">
+        <h2>Umidade média</h2>
+        <p><strong id="humidity">—</strong> <span>%</span></p>
+      </article>
+      <article class="card metric solar">
+        <h2>Incidência solar média</h2>
+        <p><strong id="solarRadiation">—</strong> <span>W/m²</span></p>
+      </article>
+    </section>
+
+    <div class="panels">
+      <section class="card history" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="history-title">Evolução das medições</h2>
+            <p id="bucket">Médias ponderadas por quantidade de amostras</p>
+          </div>
+          <label class="metric-filter" for="metric">
+            <span class="sr-only">Métrica no gráfico</span>
+            <select id="metric">
+              <option value="temperature">Temperatura</option>
+              <option value="humidity">Umidade</option>
+              <option value="solarRadiation">Incidência solar</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart">
+          <canvas id="chart" role="img" aria-label="Gráfico das medições por horário" hidden></canvas>
+          <p class="empty" id="chart-empty">Aguardando medições para este período.</p>
+        </div>
+      </section>
+      <section class="card fields" aria-labelledby="fields-title">
+        <div class="section-heading"><h2 id="fields-title">Talhões</h2><span class="count" id="node-count" aria-label="Talhões encontrados">0</span></div>
+        <div id="nodes" class="node-list"></div>
+        <p class="empty" id="nodes-empty">Aguardando os primeiros dados dos talhões.</p>
+      </section>
+    </div>
+
+    <section class="card alerts" aria-labelledby="alerts-title">
+      <div class="section-heading">
+        <div><h2 id="alerts-title">Alertas recentes</h2><p>Regras que dispararam ou voltaram ao normal</p></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Horário</th><th scope="col">Talhão</th><th scope="col">Situação</th><th scope="col">Comando</th></tr>
+          </thead>
+          <tbody id="alerts"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="alerts-empty">Nenhum alerta no período selecionado.</p>
+    </section>
+
+    <section class="card batches" aria-labelledby="batches-title">
+      <div class="section-heading">
+        <div><h2 id="batches-title">Lotes recentes</h2><p id="batch-count">0 lotes no período</p></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Fim do lote</th><th scope="col">Gateway</th><th scope="col">Talhão</th>
+              <th scope="col">Amostras</th><th scope="col">Temp. (°C)</th><th scope="col">Umidade (%)</th><th scope="col">Solar (W/m²)</th></tr>
+          </thead>
+          <tbody id="averages"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="batches-empty">Nenhum lote no período selecionado.</p>
+    </section>
+  </main>
+</body>
+</html>
